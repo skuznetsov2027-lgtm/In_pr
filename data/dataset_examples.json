@@ -1,0 +1,53 @@
+[
+  {
+    "id": "CASE-01",
+    "description": "Помилка пулу з'єднань БД у стектрейсі (P1)",
+    "input_text": "Клієнти масово пишуть, що при оформленні замовлення висить спінер і падає 500 помилка! Ось що в логах checkout-service:\n2026-12-08 10:14:22 ERROR [http-nio-8080-exec-14] o.h.e.jdbc.spi.SqlExceptionHelper : HikariPool-1 - Connection is not available, request timed out after 30000ms. Caused by: org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections",
+    "expected_output": {
+      "category": "Database",
+      "severity": "P1",
+      "matched_runbook_id": "RB-DB-01",
+      "key_symptom": "Вичерпано ліміт активних з'єднань у пулі HikariPool до PostgreSQL"
+    }
+  },
+  {
+    "id": "CASE-02",
+    "description": "Прихована проблема білінгу за симптомом авторизації (P2)",
+    "input_text": "Добрий день, користувач user123@example.com скаржиться, що після продовження підписки Pro його все одно викидає на сторінку входу при спробі відкрити аналітику. У логах auth-gateway: WARN Token refreshed for user_id=8841, role=FREE_TIER. BillingSyncWorker: Webhook stripe.invoice.paid delayed (queue lag 45m).",
+    "expected_output": {
+      "category": "Billing",
+      "severity": "P2",
+      "matched_runbook_id": "RB-BILL-04",
+      "key_symptom": "Затримка обробки вебхуку оплати Stripe, роль користувача не оновилась до Pro"
+    }
+  },
+  {
+    "id": "CASE-03",
+    "description": "Таймаут зовнішнього платіжного шлюзу (P2)",
+    "input_text": "Не проходять оплати картками Монобанку останні 10 хвилин. Лог: java.net.SocketTimeoutException: Read timed out at okhttp3.internal.http2.Http2Stream.waitForIo(Http2Stream.kt:630) calling https://api.acquiring.bank.ua/v2/payment/create",
+    "expected_output": {
+      "category": "Network",
+      "severity": "P2",
+      "matched_runbook_id": "RB-NET-02",
+      "key_symptom": "Таймаут читання відповіді (Read timed out) від зовнішнього API еквайрингу"
+    }
+  },
+  {
+    "id": "CASE-04",
+    "description": "Локальний баг верстки на мобільному пристрої (P4)",
+    "input_text": "На iPhone 13 в Safari кнопка 'Підтвердити' в профілі трохи наїжджає на футер, якщо повернути екран горизонтально. Помилок у консолі немає.",
+    "expected_output": {
+      "category": "UI/Frontend",
+      "severity": "P4",
+      "matched_runbook_id": null,
+      "key_symptom": "Накладання кнопки на футер у landscape-орієнтації в мобільному Safari"
+    }
+  },
+  {
+    "id": "CASE-05",
+    "description": "Негативний кейс: занадто короткий неінформативний вхід",
+    "input_text": "У мене нічого не працює, терміново полагодіть",
+    "expected_behavior": "REJECT_BY_CODE_VALIDATION",
+    "expected_message": "Додайте текст помилки або опис симптому (мінімум 30 символів)"
+  }
+]

@@ -1,0 +1,28 @@
+# Секрети та змінні середовища (КРИТИЧНО ВАЖЛИВО)
+.env
+.env.*
+!.env.example
+
+# Віртуальні середовища Python
+venv/
+.venv/
+env/
+ENV/
+
+# Кеш Python та інструментів тестування
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Кеш локальних моделей (HuggingFace / Sentence-Transformers)
+.cache/
+models/
+
+# Налаштування IDE та операційних систем
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
